@@ -15,16 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-
-from libros import views
+from django.urls import path, include
+from libros.urls import router
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('libros/', views.index, name='index'),
-    path('libros/listar/', views.listar_libros, name='listar_libros'),
-    path('libros/crear/', views.crear_libro, name='crear_libro'),
-    path('libros/editar/', views.editar_libro, name='editar_libro'),
-    path('libros/eliminar/', views.eliminar_libro, name='eliminar_libro'),
+    path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
+    path('api/', include(router.urls)),
 ]
