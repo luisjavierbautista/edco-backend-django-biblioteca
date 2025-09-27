@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Usuario - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="form-container animate-fade-in-up">
+    <h1>✨ Registrar Nuevo Usuario</h1>
+    
+    <form method="post" class="user-form">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {% if field.name == 'name' %}
+                        👤 {{ field.label }}
+                    {% elif field.name == 'email' %}
+                        📧 {{ field.label }}
+                    {% elif field.name == 'age' %}
+                        🎂 {{ field.label }}
+                    {% else %}
+                        {{ field.label }}
+                    {% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-error">
+                        {% for error in field.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <button type="submit" class="btn btn-primary btn-block">
+            🚀 Registrar Usuario
+        </button>
+    </form>
+    
+    <!-- Enlaces de navegación -->
+    <div class="form-navigation mt-4">
+        <a href="{% url 'usuarios:listar_usuarios_template' %}" class="btn btn-secondary">
+            ← Volver a la Lista
+        </a>
+        <a href="{% url 'usuarios:importar_usuarios_excel' %}" class="btn btn-info">
+            📂 Importar Usuarios
+        </a>
+    </div>
+</div>
+
+<!-- Sección de opciones adicionales -->
+<div class="content-container text-center animate-fade-in-up">
+    <h3>💡 ¿Necesitas registrar múltiples usuarios?</h3>
+    <p>Si tienes muchos usuarios para registrar, puedes usar la función de importación masiva desde un archivo Excel.</p>
+    <div class="quick-actions">
+        <a href="{% url 'usuarios:importar_usuarios_excel' %}" class="btn btn-primary">
+            📊 Importar desde Excel
+        </a>
+        <a href="{% url 'usuarios:listar_usuarios_template' %}" class="btn btn-success">
+            📋 Ver Usuarios Existentes
+        </a>
+    </div>
+</div>
+{% endblock %}

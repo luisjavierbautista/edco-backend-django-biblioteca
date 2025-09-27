@@ -1,1 +1,220 @@
+# =========================================
+# BIBLIOTECA VIRTUAL - .gitignore
+# =========================================
+
+# ===== DJANGO =====
+# Base de datos
 db.sqlite3
+db.sqlite3-journal
+*.db
+
+# Archivos estáticos recolectados
+staticfiles/
+static_collected/
+
+# Archivos de media (uploads de usuarios)
+media/
+uploads/
+
+# Migraciones generadas (opcional - comentar si quieres versionar)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Cache de Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ===== ENTORNO Y CONFIGURACIÓN =====
+# Variables de entorno
+.env
+.env.local
+.env.production
+.env.staging
+
+# Configuración local
+local_settings.py
+settings_local.py
+
+# ===== PYTHON =====
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+.ENV/
+virtualenv/
+
+# Distribución / empaquetado
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# ===== ARCHIVOS TEMPORALES =====
+# Archivos de backup
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*~
+
+# Archivos temporales del sistema
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+log/
+
+# ===== DESARROLLO =====
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+# ===== TESTING =====
+# Coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# ===== ARCHIVOS ESPECÍFICOS DEL PROYECTO =====
+# Archivos Excel de prueba (usuarios pueden subir archivos de prueba)
+test_users.xlsx
+usuarios_test.xlsx
+prueba_*.xlsx
+
+# PDFs generados temporalmente
+temp_*.pdf
+profile_*.pdf
+
+# Archivos de configuración de WeasyPrint
+.weasyprint_cache/
+
+# ===== DESPLIEGUE =====
+# Heroku
+.heroku/
+
+# Docker
+.dockerignore
+Dockerfile.prod
+
+# AWS
+.aws/
+
+# ===== SECRETOS Y KEYS =====
+# Claves de API
+api_keys.txt
+secrets.txt
+*.key
+*.pem
+
+# Configuración de SSL
+*.crt
+*.csr
+
+# ===== DOCUMENTACIÓN =====
+# Archivos de documentación generados
+docs/_build/
+docs/build/
+site/
+
+# ===== OTROS =====
+# Archivos de respaldo de editores
+*.tmp
+
+# Archivos de Windows
+desktop.ini
+
+# Archivos de macOS
+.AppleDouble
+.LSOverride
+
+# Archivos de Linux
+*~
+
+# Archivos comprimidos
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ===== ARCHIVOS ESPECÍFICOS QUE QUEREMOS IGNORAR =====
+# Configuración de desarrollo local
+dev_settings.py
+
+# Base de datos de producción (si se usa SQLite en prod)
+production.db
+
+# Archivos de migración personalizados
+custom_migration_*.py
+
+# Cache de Redis (si se implementa)
+dump.rdb
+
+# Configuración de Celery (si se implementa)
+celerybeat-schedule
+celerybeat.pid
+
+# ===== NOTA IMPORTANTE =====
+# Este .gitignore está optimizado para el proyecto Biblioteca Virtual
+# Incluye archivos específicos para:
+# - Django con módulos de usuarios y libros
+# - Exportación PDF (WeasyPrint) y Excel (openpyxl)
+# - Sistema de archivos estáticos modernos
+# - Desarrollo local y despliegue en producción

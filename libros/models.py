@@ -5,6 +5,7 @@ class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=100)
     isbn = models.CharField(max_length=13)
+    editorial = models.CharField(max_length=100, null=True, blank=True)
     publication_date = models.DateField()
     pages = models.PositiveIntegerField()
     available = models.BooleanField(default=True)

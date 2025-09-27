@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Usuarios - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <h1>📚 Usuarios Registrados</h1>
+    
+    <!-- Estadísticas -->
+    <div class="stats-container animate-fade-in-up">
+        <span class="stats-number">{{ usuarios.count }}</span>
+        <span class="stats-label">Usuario{{ usuarios.count|pluralize }} Registrado{{ usuarios.count|pluralize }}</span>
+    </div>
+    
+    {% if usuarios %}
+        <!-- Grid de usuarios -->
+        <div class="users-grid">
+            {% for usuario in usuarios %}
+                <div class="user-card animate-fade-in-up">
+                    <a href="{% url 'usuarios:dar_detalle_usuario_template' usuario.id %}" class="user-avatar-link">
+                        <div class="user-avatar">
+                            {{ usuario.name|first|upper }}
+                        </div>
+                    </a>
+                    <div class="user-info">
+                        <div class="user-name">{{ usuario.name|title }}</div>
+                        <div class="user-email">{{ usuario.email }}</div>
+                        <div class="user-date">
+                            Registrado: {{ usuario.registration_date|date:"d/m/Y" }}
+                        </div>
+                        {% if usuario.age %}
+                            <div class="user-date">
+                                Edad: {{ usuario.age }} años
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        <a href="{% url 'usuarios:dar_detalle_usuario_template' usuario.id %}" class="btn btn-primary btn-sm" title="Ver perfil completo de {{ usuario.name }}">
+                            👁️ Ver Perfil
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Acciones -->
+        <div class="actions-container mt-5">
+            <div class="primary-actions">
+                <a href="{% url 'usuarios:registrar_usuario' %}" class="btn btn-success">
+                    ➕ Agregar Nuevo Usuario
+                </a>
+            </div>
+            <div class="secondary-actions">
+                <a href="{% url 'usuarios:exportar_usuarios_excel' %}" class="btn btn-info" title="Descargar lista de usuarios en Excel">
+                    📊 Exportar a Excel
+                </a>
+            </div>
+        </div>
+        
+    {% else %}
+        <!-- Estado vacío -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📭</div>
+            <h3>No hay usuarios registrados</h3>
+            <p class="mb-4">¡Sé el primero en registrar un usuario en el sistema!</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <a href="{% url 'usuarios:registrar_usuario' %}" class="btn btn-primary">
+                        🚀 Registrar Primer Usuario
+                    </a>
+                </div>
+                <div class="secondary-actions">
+                    <span class="btn btn-info btn-disabled" title="No hay usuarios para exportar">
+                        📊 Exportar a Excel
+                    </span>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

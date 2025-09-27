@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Importar Usuarios - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'usuarios:listar_usuarios_template' %}">📋 Lista de Usuarios</a>
+        <span class="separator">›</span>
+        <span>📂 Importar Usuarios</span>
+    </div>
+    
+    <!-- Formulario de importación -->
+    <div class="form-container animate-fade-in-up">
+        <h1>📂 Importar Usuarios desde Excel</h1>
+        
+        <!-- Información sobre el proceso -->
+        <div class="alert alert-info mb-4">
+            <strong>💡 Instrucciones:</strong><br>
+            • Selecciona un archivo Excel (.xlsx) con la información de usuarios<br>
+            • El archivo debe contener las columnas: Nombre, Email, Edad, Fecha Registro, Activo<br>
+            • Los usuarios se agregarán automáticamente al sistema
+        </div>
+        
+        <form method="post" enctype="multipart/form-data" class="import-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {% if field.name == 'archivo' or field.name == 'file' %}
+                            📁 {{ field.label|default:"Archivo Excel" }}
+                        {% elif field.name == 'usuarios' %}
+                            👥 {{ field.label|default:"Datos de Usuarios" }}
+                        {% else %}
+                            📊 {{ field.label }}
+                        {% endif %}
+                    </label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="alert alert-error">
+                            {% for error in field.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <!-- Botones de acción -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">
+                    📊 Importar Usuarios
+                </button>
+            </div>
+        </form>
+        
+        <!-- Enlaces de navegación -->
+        <div class="form-navigation">
+            <a href="{% url 'usuarios:listar_usuarios_template' %}" class="btn btn-secondary">
+                ← Volver a la Lista
+            </a>
+            <a href="{% url 'usuarios:registrar_usuario' %}" class="btn btn-success">
+                👤 Registrar Individual
+            </a>
+        </div>
+    </div>
+    
+    <!-- Sección de ayuda -->
+    <div class="content-container help-section animate-fade-in-up">
+        <h3>📋 Formato del Archivo Excel</h3>
+        <div class="format-example">
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Edad</th>
+                            <th>Fecha Registro</th>
+                            <th>Activo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Juan Pérez</td>
+                            <td>juan@email.com</td>
+                            <td>25</td>
+                            <td>15/03/2024</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <td>María García</td>
+                            <td>maria@email.com</td>
+                            <td>30</td>
+                            <td>20/03/2024</td>
+                            <td>Sí</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="help-notes">
+            <h4>📝 Notas importantes:</h4>
+            <ul>
+                <li>✅ <strong>Formato de fecha:</strong> DD/MM/AAAA (ej: 15/03/2024)</li>
+                <li>✅ <strong>Campo Activo:</strong> "Sí" o "No" (también acepta "Si", "YES", "1")</li>
+                <li>✅ <strong>Edad:</strong> Número entero entre 18 y 120</li>
+                <li>✅ <strong>Email:</strong> Debe ser una dirección válida</li>
+                <li>⚠️ <strong>Duplicados:</strong> Se omitirán emails que ya existan</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

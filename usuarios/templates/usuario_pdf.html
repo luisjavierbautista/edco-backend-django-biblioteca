@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario - {{ usuario.name }}</title>
+</head>
+<body>
+    <!-- Marca de agua -->
+    <div class="watermark">BIBLIOTECA VIRTUAL</div>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">📚 BIBLIOTECA VIRTUAL</div>
+        <h1 class="title">Perfil de Usuario</h1>
+    </div>
+    
+    <!-- Sección de perfil -->
+    <div class="profile-section">
+        <div class="profile-avatar">
+            {{ usuario.name|first|upper }}
+        </div>
+        
+        <div class="user-profile-header">
+            <h2 class="user-name-title">{{ usuario.name|title }}</h2>
+            <div class="user-status-container">
+                {% if usuario.active %}
+                    <span class="status-badge status-active">✅ Usuario Activo</span>
+                {% else %}
+                    <span class="status-badge status-inactive">⚠️ Usuario Inactivo</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Grid de información -->
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-label">📧 Correo Electrónico</div>
+            <div class="info-value">{{ usuario.email }}</div>
+        </div>
+        
+        {% if usuario.age %}
+        <div class="info-item">
+            <div class="info-label">🎂 Edad</div>
+            <div class="info-value">{{ usuario.age }} años</div>
+        </div>
+        {% endif %}
+        
+        <div class="info-item">
+            <div class="info-label">📅 Fecha de Registro</div>
+            <div class="info-value">{{ usuario.registration_date|date:"d/m/Y" }}</div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-label">⏰ Tiempo como Miembro</div>
+            <div class="info-value">{{ usuario.registration_date|timesince }}</div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-label">🆔 ID de Usuario</div>
+            <div class="info-value">#{{ usuario.id|stringformat:"05d" }}</div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-label">📊 Estado de la Cuenta</div>
+            <div class="info-value">
+                {% if usuario.active %}
+                    <span style="color: #166534;">Cuenta Activa</span>
+                {% else %}
+                    <span style="color: #92400e;">Cuenta Inactiva</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Información adicional -->
+    <div class="document-info">
+        <h3>📋 Información del Documento</h3>
+        <div class="document-grid">
+            <div>
+                <strong>Fecha de Generación:</strong><br>
+                {{ fecha_generacion|date:"d/m/Y H:i:s" }}
+            </div>
+            <div>
+                <strong>Generado por:</strong><br>
+                Sistema Biblioteca Virtual
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sección de estadísticas -->
+    <div class="summary-section">
+        <h3>🎯 Resumen del Perfil</h3>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span class="summary-icon">👤</span>
+                <div class="summary-text">Usuario Registrado</div>
+            </div>
+            <div class="summary-item">
+                <span class="summary-icon">📧</span>
+                <div class="summary-text">Email Verificado</div>
+            </div>
+            <div class="summary-item">
+                <span class="summary-icon">✅</span>
+                <div class="summary-text">Perfil Completo</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div>
+            © {{ fecha_generacion|date:"Y" }} Biblioteca Virtual - Sistema de Gestión de Usuarios
+        </div>
+        <div style="margin-top: 5px;">
+            Documento generado automáticamente el {{ fecha_generacion|date:"d/m/Y" }} a las {{ fecha_generacion|date:"H:i" }}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ usuario.name }} - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'usuarios:listar_usuarios_template' %}">📋 Lista de Usuarios</a>
+        <span class="separator">›</span>
+        <span>👤 {{ usuario.name }}</span>
+    </div>
+    
+    <!-- Perfil del Usuario -->
+    <div class="content-container animate-fade-in-up">
+        <div class="user-profile">
+            <!-- Avatar y nombre principal -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    {{ usuario.name|first|upper }}
+                </div>
+                <div class="profile-info">
+                    <h1>👤 {{ usuario.name|title }}</h1>
+                    <div class="profile-status">
+                        {% if usuario.active %}
+                            <span class="badge badge-success">✅ Activo</span>
+                        {% else %}
+                            <span class="badge badge-warning">⚠️ Inactivo</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Información detallada -->
+            <div class="profile-details">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📧 Correo Electrónico
+                        </div>
+                        <div class="detail-value">
+                            <a href="mailto:{{ usuario.email }}">{{ usuario.email }}</a>
+                        </div>
+                    </div>
+                    
+                    {% if usuario.age %}
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            🎂 Edad
+                        </div>
+                        <div class="detail-value">
+                            {{ usuario.age }} años
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📅 Fecha de Registro
+                        </div>
+                        <div class="detail-value">
+                            {{ usuario.registration_date|date:"d/m/Y" }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            ⏰ Miembro desde
+                        </div>
+                        <div class="detail-value">
+                            {{ usuario.registration_date|timesince }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Acciones -->
+            <div class="profile-actions">
+                <a href="{% url 'usuarios:listar_usuarios_template' %}" class="btn btn-secondary">
+                    ← Volver a la Lista
+                </a>
+                <a href="{% url 'usuarios:exportar_perfil_usuario_pdf' usuario.id %}" class="btn btn-info" title="Descargar perfil en PDF">
+                    📄 Exportar PDF
+                </a>
+                <!-- Preparado para futuras acciones como editar -->
+                <!--
+                <a href="#" class="btn btn-primary">
+                    ✏️ Editar Usuario
+                </a>
+                <button class="btn btn-warning">
+                    🔄 Cambiar Estado
+                </button>
+                -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
