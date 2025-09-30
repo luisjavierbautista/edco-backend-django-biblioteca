@@ -1,0 +1,123 @@
+{% extends "libros/base.html" %}
+
+{% block title %}{{ book.title }} - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'libros:list_books' %}">📚 Lista de Libros</a>
+        <span class="separator">›</span>
+        <span>📖 {{ book.title }}</span>
+    </div>
+    
+    <!-- Perfil del Libro -->
+    <div class="content-container animate-fade-in-up">
+        <div class="book-profile">
+            <!-- Portada y título principal -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    📖
+                </div>
+                <div class="profile-info">
+                    <h1 class="no-gradient">📚 {{ book.title|title }}</h1>
+                    <div class="profile-status">
+                        {% if book.available %}
+                            <span class="badge badge-success">✅ Disponible</span>
+                        {% else %}
+                            <span class="badge badge-warning">⚠️ No Disponible</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Información detallada -->
+            <div class="profile-details">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            ✍️ Autor
+                        </div>
+                        <div class="detail-value">
+                            {{ book.author }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            🔢 ISBN
+                        </div>
+                        <div class="detail-value">
+                            {{ book.isbn }}
+                        </div>
+                    </div>
+                    
+                    {% if book.editorial %}
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            🏢 Editorial
+                        </div>
+                        <div class="detail-value">
+                            {{ book.editorial }}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📅 Fecha de Publicación
+                        </div>
+                        <div class="detail-value">
+                            {{ book.publication_date|date:"d/m/Y" }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📄 Número de Páginas
+                        </div>
+                        <div class="detail-value">
+                            {{ book.pages }} páginas
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📊 Estado del Libro
+                        </div>
+                        <div class="detail-value">
+                            {% if book.available %}
+                                <span class="text-success">✅ Disponible para préstamo</span>
+                            {% else %}
+                                <span class="text-danger">❌ En préstamo o no disponible</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Acciones -->
+            <div class="profile-actions">
+                <a href="{% url 'libros:list_books' %}" class="btn btn-secondary">
+                    ← Volver a la Lista
+                </a>
+                <a href="{% url 'libros:update_book' book.id %}" class="btn btn-primary">
+                    ✏️ Editar Libro
+                </a>
+                {% if book.available %}
+                    <button class="btn btn-info" title="Crear préstamo del libro">
+                        📤 Prestar Libro
+                    </button>
+                {% else %}
+                    <button class="btn btn-warning" title="Devolver libro prestado">
+                        📥 Devolver Libro
+                    </button>
+                {% endif %}
+                <a href="{% url 'libros:delete_book' book.id %}" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar este libro?')">
+                    🗑️ Eliminar Libro
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

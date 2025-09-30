@@ -1,0 +1,74 @@
+{% extends 'libros/base.html' %}
+
+{% block title %}Crear Libro - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="form-container animate-fade-in-up">
+    <h1 class="no-gradient">📚 Crear Nuevo Libro</h1>
+    
+    <form method="post" class="book-form">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {% if field.name == 'title' %}
+                        📖 {{ field.label }}
+                    {% elif field.name == 'author' %}
+                        ✍️ {{ field.label }}
+                    {% elif field.name == 'isbn' %}
+                        🔢 {{ field.label }}
+                    {% elif field.name == 'publication_date' %}
+                        📅 {{ field.label }}
+                    {% elif field.name == 'pages' %}
+                        📄 {{ field.label }}
+                    {% else %}
+                        {{ field.label }}
+                    {% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-error">
+                        {% for error in field.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <button type="submit" class="btn btn-primary btn-block">
+            📖 Crear Libro
+        </button>
+    </form>
+    
+    <!-- Enlaces de navegación -->
+    <div class="form-navigation mt-4">
+        <a href="{% url 'libros:list_books' %}" class="btn btn-secondary">
+            ← Volver a la Lista
+        </a>
+    </div>
+</div>
+
+<!-- Sección de opciones adicionales -->
+<div class="content-container text-center animate-fade-in-up">
+    <h3>📚 ¿Necesitas gestionar más libros?</h3>
+    <p>Explora las opciones disponibles para administrar tu biblioteca de manera eficiente.</p>
+    <div class="quick-actions">
+        <a href="{% url 'libros:list_books' %}" class="btn btn-success">
+            📋 Ver Libros Existentes
+        </a>
+        <a href="{% url 'libros:search_books' %}" class="btn btn-info">
+            🔍 Buscar Libros
+        </a>
+    </div>
+</div>
+{% endblock %}

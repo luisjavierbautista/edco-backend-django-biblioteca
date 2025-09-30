@@ -1,0 +1,218 @@
+{% extends "prestamos/base.html" %}
+
+{% block title %}Préstamo: {{ book_lending.book.title }} - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'prestamos:list_book_lendings' %}">📤 Lista de Préstamos</a>
+        <span class="separator">›</span>
+        <span>📋 Préstamo de {{ book_lending.book.title }}</span>
+    </div>
+    
+    <!-- Perfil del Préstamo -->
+    <div class="content-container animate-fade-in-up">
+        <div class="book-profile">
+            <!-- Cabecera del préstamo -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    📤
+                </div>
+                <div class="profile-info">
+                    <h1 class="no-gradient">📋 Préstamo: {{ book_lending.book.title|title }}</h1>
+                    <div class="profile-status">
+                        {% if book_lending.return_date %}
+                            <span class="badge badge-returned">✅ Devuelto</span>
+                        {% else %}
+                            <span class="badge badge-active">📤 Activo</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Información detallada -->
+            <div class="profile-details">
+                <div class="detail-grid">
+                    <!-- Información del Usuario -->
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            👤 Usuario
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.user.name }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📧 Correo del Usuario
+                        </div>
+                        <div class="detail-value">
+                            <a href="mailto:{{ book_lending.user.email }}">{{ book_lending.user.email }}</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Información del Libro -->
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📚 Libro Prestado
+                        </div>
+                        <div class="detail-value">
+                            <a href="{% url 'libros:detail_book' book_lending.book.id %}">{{ book_lending.book.title }}</a>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            ✍️ Autor del Libro
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.book.author }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            🔢 ISBN
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.book.isbn }}
+                        </div>
+                    </div>
+                    
+                    <!-- Información de Fechas -->
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📅 Fecha de Préstamo
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.loan_date|date:"d/m/Y H:i" }}
+                        </div>
+                    </div>
+                    
+                    {% if book_lending.return_date %}
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📥 Fecha de Devolución
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.return_date|date:"d/m/Y H:i" }}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            ⏱️ Duración del Préstamo
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.return_date|timesince:book_lending.loan_date }}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📥 Estado de Devolución
+                        </div>
+                        <div class="detail-value">
+                            <span class="text-warning">⏳ Pendiente de devolución</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            ⏱️ Tiempo Transcurrido
+                        </div>
+                        <div class="detail-value">
+                            {{ book_lending.loan_date|timesince }} desde el préstamo
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Estado del Libro -->
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            📊 Estado Actual del Libro
+                        </div>
+                        <div class="detail-value">
+                            {% if book_lending.book.available %}
+                                <span class="text-success">✅ Disponible para nuevo préstamo</span>
+                            {% else %}
+                                <span class="text-danger">❌ No disponible</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Acciones -->
+            <div class="profile-actions">
+                <a href="{% url 'prestamos:list_book_lendings' %}" class="btn btn-secondary">
+                    ← Volver a la Lista
+                </a>
+                <a href="{% url 'prestamos:update_book_lending' book_lending.id %}" class="btn btn-primary">
+                    ✏️ Editar Préstamo
+                </a>
+                {% if not book_lending.return_date %}
+                    <button class="btn btn-success" title="Marcar como devuelto" onclick="markAsReturned({{ book_lending.id }})">
+                        📥 Marcar como Devuelto
+                    </button>
+                {% else %}
+                    <button class="btn btn-info" title="Crear nuevo préstamo del mismo libro" onclick="createNewLoan({{ book_lending.book.id }})">
+                        🔄 Nuevo Préstamo
+                    </button>
+                {% endif %}
+                <a href="{% url 'prestamos:delete_book_lending' book_lending.id %}" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar este registro de préstamo?')">
+                    🗑️ Eliminar Registro
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Timeline del Préstamo -->
+    <div class="content-container animate-fade-in-up">
+        <h3>📈 Historial del Préstamo</h3>
+        <div class="prestamo-timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">{{ book_lending.loan_date|date:"d/m/Y H:i" }}</div>
+                <div class="timeline-content">
+                    📤 <strong>Préstamo creado</strong> - El libro "{{ book_lending.book.title }}" fue prestado a {{ book_lending.user.name }}
+                </div>
+            </div>
+            
+            {% if book_lending.return_date %}
+            <div class="timeline-item">
+                <div class="timeline-date">{{ book_lending.return_date|date:"d/m/Y H:i" }}</div>
+                <div class="timeline-content">
+                    📥 <strong>Libro devuelto</strong> - El préstamo fue completado exitosamente
+                </div>
+            </div>
+            {% else %}
+            <div class="timeline-item">
+                <div class="timeline-date">Actualidad</div>
+                <div class="timeline-content">
+                    ⏳ <strong>Préstamo activo</strong> - El libro aún se encuentra en préstamo
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function markAsReturned(lendingId) {
+    if (confirm('¿Confirmar la devolución del libro?')) {
+        // Aquí se podría implementar una llamada AJAX para marcar como devuelto
+        // Por ahora, redirigimos a la página de edición
+        window.location.href = `/prestamos/editar/${lendingId}/`;
+    }
+}
+
+function createNewLoan(bookId) {
+    if (confirm('¿Crear un nuevo préstamo para este libro?')) {
+        // Redirigir al formulario de crear préstamo con el libro preseleccionado
+        window.location.href = `/prestamos/crear/?book=${bookId}`;
+    }
+}
+</script>
+{% endblock %}

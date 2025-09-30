@@ -1,0 +1,154 @@
+{% extends "libros/base.html" %}
+
+{% block title %}Buscar Libros - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <h1 class="no-gradient">🔍 Buscar Libros</h1>
+    
+    <!-- Formulario de búsqueda -->
+    <div class="search-container animate-fade-in-up">
+        <form method="post" class="search-form">
+            {% csrf_token %}
+            {% if form %}
+                {% for field in form %}
+                    <div class="search-group">
+                        <label for="{{ field.id_for_label }}">
+                            🔍 {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="alert alert-error">
+                                {% for error in field.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="search-group">
+                    <label for="q">🔍 Término de búsqueda</label>
+                    <input type="text" name="q" id="q" class="form-control" placeholder="Ingresa título, autor, ISBN..." required>
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary btn-search">
+                🔍 Buscar Libros
+            </button>
+        </form>
+    </div>
+
+    {% if books %}
+        <!-- Estadísticas de búsqueda -->
+        <div class="stats-container animate-fade-in-up">
+            <span class="stats-number">{{ books|length }}</span>
+            <span class="stats-label">Resultado{{ books|length|pluralize }} Encontrado{{ books|length|pluralize }}</span>
+        </div>
+        
+        <!-- Grid de resultados -->
+        <div class="books-list-grid">
+            {% for book in books %}
+                <div class="book-list-card animate-fade-in-up">
+                    <a href="{% url 'libros:detail_book' book.id %}" class="book-icon-link">
+                        <div class="book-icon">
+                            📖
+                        </div>
+                    </a>
+                    <div class="book-info">
+                        <div class="book-title">{{ book.title|title }}</div>
+                        <div class="book-author">Por: {{ book.author }}</div>
+                        <div class="book-detail">
+                            ISBN: {{ book.isbn }}
+                        </div>
+                        <div class="book-detail">
+                            Publicado: {{ book.publication_date|date:"d/m/Y" }}
+                        </div>
+                        <div class="book-detail">
+                            Páginas: {{ book.pages }}
+                        </div>
+                        <div class="book-detail">
+                            <span class="{% if book.available %}text-success{% else %}text-danger{% endif %}">
+                                {% if book.available %}
+                                    ✅ Disponible
+                                {% else %}
+                                    ❌ No Disponible
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="book-list-actions">
+                        <a href="{% url 'libros:detail_book' book.id %}" class="btn btn-info btn-sm" title="Ver detalles de {{ book.title }}">
+                            👁️ Ver Detalles
+                        </a>
+                        <a href="{% url 'libros:update_book' book.id %}" class="btn btn-primary btn-sm" title="Editar {{ book.title }}">
+                            ✏️ Editar
+                        </a>
+                        <a href="{% url 'libros:delete_book' book.id %}" class="btn btn-danger btn-sm" title="Eliminar {{ book.title }}">
+                            🗑️ Eliminar
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Acciones después de búsqueda -->
+        <div class="actions-container mt-5">
+            <div class="primary-actions">
+                <a href="{% url 'libros:create_book' %}" class="btn btn-success">
+                    ➕ Agregar Nuevo Libro
+                </a>
+            </div>
+            <div class="secondary-actions">
+                <a href="{% url 'libros:list_books' %}" class="btn btn-info" title="Ver todos los libros">
+                    📋 Ver Todos los Libros
+                </a>
+                <button type="button" class="btn btn-secondary" onclick="document.querySelector('input[name=q]').focus()" title="Limpiar búsqueda">
+                    🔄 Nueva Búsqueda
+                </button>
+            </div>
+        </div>
+        
+    {% elif request.method == 'POST' %}
+        <!-- Estado cuando no hay resultados -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+            <h3>No se encontraron libros</h3>
+            <p class="mb-4">No hay libros que coincidan con tu búsqueda. Intenta con otros términos.</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <button type="button" class="btn btn-primary" onclick="document.querySelector('input[name=q]').focus()">
+                        🔍 Buscar Otra Vez
+                    </button>
+                </div>
+                <div class="secondary-actions">
+                    <a href="{% url 'libros:list_books' %}" class="btn btn-info">
+                        📋 Ver Todos los Libros
+                    </a>
+                    <a href="{% url 'libros:create_book' %}" class="btn btn-success">
+                        ➕ Agregar Nuevo Libro
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Estado inicial (sin búsqueda) -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📚</div>
+            <h3>Encuentra el libro que buscas</h3>
+            <p class="mb-4">Utiliza el formulario de arriba para buscar libros por título, autor o ISBN.</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <a href="{% url 'libros:list_books' %}" class="btn btn-info">
+                        📋 Ver Todos los Libros
+                    </a>
+                </div>
+                <div class="secondary-actions">
+                    <a href="{% url 'libros:create_book' %}" class="btn btn-success">
+                        ➕ Agregar Nuevo Libro
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'usuarios/base.html' %}
 
 {% block title %}{{ usuario.name }} - Biblioteca Virtual{% endblock %}
 
@@ -20,7 +20,7 @@
                     {{ usuario.name|first|upper }}
                 </div>
                 <div class="profile-info">
-                    <h1>👤 {{ usuario.name|title }}</h1>
+                    <h1 class="no-gradient">👤 {{ usuario.name|title }}</h1>
                     <div class="profile-status">
                         {% if usuario.active %}
                             <span class="badge badge-success">✅ Activo</span>

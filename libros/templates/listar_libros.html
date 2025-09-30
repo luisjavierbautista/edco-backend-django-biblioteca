@@ -1,0 +1,97 @@
+{% extends 'libros/base.html' %}
+
+{% block title %}Lista de Libros - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <h1 class="no-gradient">📚 Biblioteca de Libros</h1>
+    
+    <!-- Estadísticas -->
+    <div class="stats-container animate-fade-in-up">
+        <span class="stats-number">{{ books.count }}</span>
+        <span class="stats-label">Libro{{ books.count|pluralize }} Registrado{{ books.count|pluralize }}</span>
+    </div>
+    
+    {% if books %}
+        <!-- Grid de libros -->
+        <div class="books-list-grid">
+            {% for book in books %}
+                <div class="book-list-card animate-fade-in-up">
+                    <a href="{% url 'libros:detail_book' book.id %}" class="book-icon-link">
+                        <div class="book-icon">
+                            📖
+                        </div>
+                    </a>
+                    <div class="book-info">
+                        <div class="book-title">{{ book.title|title }}</div>
+                        <div class="book-author">Por: {{ book.author }}</div>
+                        <div class="book-detail">
+                            ISBN: {{ book.isbn }}
+                        </div>
+                        <div class="book-detail">
+                            Publicado: {{ book.publication_date|date:"d/m/Y" }}
+                        </div>
+                        <div class="book-detail">
+                            Páginas: {{ book.pages }}
+                        </div>
+                        <div class="book-detail">
+                            <span class="{% if book.available %}text-success{% else %}text-danger{% endif %}">
+                                {% if book.available %}
+                                    ✅ Disponible
+                                {% else %}
+                                    ❌ No Disponible
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="book-list-actions">
+                        <a href="{% url 'libros:detail_book' book.id %}" class="btn btn-info btn-sm" title="Ver detalles de {{ book.title }}">
+                            👁️ Ver Detalles
+                        </a>
+                        <a href="{% url 'libros:update_book' book.id %}" class="btn btn-primary btn-sm" title="Editar {{ book.title }}">
+                            ✏️ Editar
+                        </a>
+                        <a href="{% url 'libros:delete_book' book.id %}" class="btn btn-danger btn-sm" title="Eliminar {{ book.title }}">
+                            🗑️ Eliminar
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Acciones -->
+        <div class="actions-container mt-5">
+            <div class="primary-actions">
+                <a href="{% url 'libros:create_book' %}" class="btn btn-success">
+                    ➕ Agregar Nuevo Libro
+                </a>
+            </div>
+            <div class="secondary-actions">
+                <a href="{% url 'libros:search_books' %}" class="btn btn-info" title="Buscar libros específicos">
+                    🔍 Buscar Libros
+                </a>
+            </div>
+        </div>
+        
+    {% else %}
+        <!-- Estado vacío -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📚</div>
+            <h3>No hay libros registrados</h3>
+            <p class="mb-4">¡Comienza tu biblioteca agregando el primer libro!</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <a href="{% url 'libros:create_book' %}" class="btn btn-primary">
+                        🚀 Agregar Primer Libro
+                    </a>
+                </div>
+                <div class="secondary-actions">
+                    <span class="btn btn-info btn-disabled" title="No hay libros para buscar">
+                        🔍 Buscar Libros
+                    </span>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

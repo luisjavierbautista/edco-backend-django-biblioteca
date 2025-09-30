@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Biblioteca Virtual - Préstamos{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="{% static 'prestamos/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'prestamos/css/components.css' %}">
+    
+    <!-- Meta tags adicionales -->
+    <meta name="description" content="Sistema de gestión de préstamos - Biblioteca Virtual">
+    <meta name="author" content="Biblioteca Virtual">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'dashboard' %}">
+                    <span>🏠</span> Dashboard Principal
+                </a></li>
+                <li><a href="{% url 'prestamos:list_book_lendings' %}">
+                    <span>📋</span> Lista de Préstamos
+                </a></li>
+                <li><a href="{% url 'prestamos:create_book_lending' %}">
+                    <span>📤</span> Crear Préstamo
+                </a></li>
+                <li><a href="{% url 'prestamos:search_book_lendings' %}">
+                    <span>🔍</span> Buscar Préstamos
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="animate-fade-in">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Biblioteca Virtual. Todos los derechos reservados.</p>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

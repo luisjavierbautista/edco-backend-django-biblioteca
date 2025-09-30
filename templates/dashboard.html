@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Biblioteca Virtual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <meta name="description" content="Sistema de gestión de biblioteca virtual - Dashboard principal">
+    <meta name="author" content="Biblioteca Virtual">
+</head>
+<body>
+    <div class="dashboard-container animate-fade-in">
+        <!-- Header del Dashboard -->
+        <header class="dashboard-header">
+            <h1 class="dashboard-title no-gradient">📚 Biblioteca Virtual</h1>
+            <p class="dashboard-subtitle">Sistema integral de gestión bibliotecaria</p>
+        </header>
+
+        <!-- Grid de Módulos -->
+        <main class="modules-grid">
+            <!-- Módulo de Usuarios -->
+            <div class="module-card usuarios">
+                <div class="module-header">
+                    <div class="module-icon">
+                        👥
+                    </div>
+                    <div class="module-info">
+                        <h2>Gestión de Usuarios</h2>
+                        <p class="module-description">
+                            Administra usuarios, registra nuevos miembros y gestiona su información personal y estado de actividad.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ total_usuarios|default:"0" }}</span>
+                        <span class="stat-label">Usuarios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ usuarios_activos|default:"0" }}</span>
+                        <span class="stat-label">Activos</span>
+                    </div>
+                </div>
+
+                <div class="module-actions">
+                    <a href="{% url 'usuarios:listar_usuarios_template' %}" class="action-btn">👁️ Ver Lista</a>
+                    <a href="{% url 'usuarios:registrar_usuario' %}" class="action-btn">➕ Nuevo Usuario</a>
+                    <a href="{% url 'usuarios:importar_usuarios_excel' %}" class="action-btn">🔍 Importar</a>
+                </div>
+            </div>
+
+            <!-- Módulo de Libros -->
+            <div class="module-card libros">
+                <div class="module-header">
+                    <div class="module-icon">
+                        📖
+                    </div>
+                    <div class="module-info">
+                        <h2>Catálogo de Libros</h2>
+                        <p class="module-description">
+                            Mantén el inventario de libros actualizado, agrega nuevos títulos y controla la disponibilidad.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ total_libros|default:"0" }}</span>
+                        <span class="stat-label">Libros</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ libros_disponibles|default:"0" }}</span>
+                        <span class="stat-label">Disponibles</span>
+                    </div>
+                </div>
+
+                <div class="module-actions">
+                    <a href="{% url 'libros:list_books' %}" class="action-btn">👁️ Ver Catálogo</a>
+                    <a href="{% url 'libros:create_book' %}" class="action-btn">➕ Nuevo Libro</a>
+                    <a href="{% url 'libros:search_books' %}" class="action-btn">🔍 Buscar</a>
+                </div>
+            </div>
+
+            <!-- Módulo de Préstamos -->
+            <div class="module-card prestamos">
+                <div class="module-header">
+                    <div class="module-icon">
+                        📤
+                    </div>
+                    <div class="module-info">
+                        <h2>Control de Préstamos</h2>
+                        <p class="module-description">
+                            Gestiona préstamos de libros, controla fechas de devolución y mantén el registro actualizado.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ total_prestamos|default:"0" }}</span>
+                        <span class="stat-label">Préstamos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ prestamos_activos|default:"0" }}</span>
+                        <span class="stat-label">Activos</span>
+                    </div>
+                </div>
+
+                <div class="module-actions">
+                    <a href="{% url 'prestamos:list_book_lendings' %}" class="action-btn">👁️ Ver Préstamos</a>
+                    <a href="{% url 'prestamos:create_book_lending' %}" class="action-btn">➕ Nuevo Préstamo</a>
+                    <a href="{% url 'prestamos:search_book_lendings' %}" class="action-btn">🔍 Buscar</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer del Dashboard -->
+        <footer class="dashboard-footer">
+            <p>&copy; 2025 Biblioteca Virtual. Sistema de gestión bibliotecaria integral.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript removed since cards are no longer interactive -->
+</body>
+</html>

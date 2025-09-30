@@ -1,0 +1,209 @@
+{% extends 'prestamos/base.html' %}
+
+{% block title %}Editar Préstamo: {{ book_lending.book.title }} - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'prestamos:list_book_lendings' %}">📤 Lista de Préstamos</a>
+        <span class="separator">›</span>
+        <a href="{% url 'prestamos:detail_book_lending' book_lending.id %}">📋 Préstamo de {{ book_lending.book.title }}</a>
+        <span class="separator">›</span>
+        <span>✏️ Editar</span>
+    </div>
+</div>
+
+<div class="form-container animate-fade-in-up">
+    <h1 class="no-gradient">✏️ Editar Préstamo</h1>
+    <p class="form-subtitle">Modifica la información del préstamo de "{{ book_lending.book.title }}" a {{ book_lending.user.name }}</p>
+    
+    <form method="post" class="prestamo-form">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {% if field.name == 'book' %}
+                        📚 {{ field.label }}
+                    {% elif field.name == 'user' %}
+                        👤 {{ field.label }}
+                    {% elif field.name == 'loan_date' %}
+                        📅 {{ field.label }}
+                    {% elif field.name == 'return_date' %}
+                        📥 {{ field.label }}
+                    {% else %}
+                        {{ field.label }}
+                    {% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-error">
+                        {% for error in field.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">
+                💾 Guardar Cambios
+            </button>
+        </div>
+    </form>
+    
+    <!-- Enlaces de navegación -->
+    <div class="form-navigation mt-4">
+        <a href="{% url 'prestamos:detail_book_lending' book_lending.id %}" class="btn btn-secondary">
+            ← Volver al Detalle
+        </a>
+        <a href="{% url 'prestamos:list_book_lendings' %}" class="btn btn-info">
+            📋 Ver Todos los Préstamos
+        </a>
+        {% if not book_lending.return_date %}
+            <button class="btn btn-success" onclick="markAsReturned()" title="Marcar como devuelto">
+                📥 Marcar como Devuelto
+            </button>
+        {% endif %}
+        <a href="{% url 'prestamos:delete_book_lending' book_lending.id %}" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar este préstamo?')">
+            🗑️ Eliminar Préstamo
+        </a>
+    </div>
+</div>
+
+<!-- Sección de información adicional -->
+<div class="content-container text-center animate-fade-in-up">
+    <h3>📝 Editando Préstamo</h3>
+    <p>Realiza los cambios necesarios y guarda para actualizar la información del préstamo en el sistema.</p>
+    <div class="quick-actions">
+        <a href="{% url 'prestamos:detail_book_lending' book_lending.id %}" class="btn btn-success">
+            👁️ Ver Detalles Actuales
+        </a>
+        <a href="{% url 'prestamos:create_book_lending' %}" class="btn btn-info">
+            ➕ Crear Nuevo Préstamo
+        </a>
+    </div>
+</div>
+
+<!-- Información contextual del préstamo -->
+<div class="content-container animate-fade-in-up">
+    <h3>📋 Información del Préstamo Actual</h3>
+    <div class="prestamo-summary">
+        <div class="summary-card">
+            <div class="summary-icon">📚</div>
+            <div class="summary-content">
+                <h4>Libro</h4>
+                <p><strong>{{ book_lending.book.title }}</strong></p>
+                <p>Por: {{ book_lending.book.author }}</p>
+                <p>ISBN: {{ book_lending.book.isbn }}</p>
+            </div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="summary-icon">👤</div>
+            <div class="summary-content">
+                <h4>Usuario</h4>
+                <p><strong>{{ book_lending.user.name }}</strong></p>
+                <p>{{ book_lending.user.email }}</p>
+                {% if book_lending.user.age %}
+                    <p>{{ book_lending.user.age }} años</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="summary-icon">📅</div>
+            <div class="summary-content">
+                <h4>Fechas</h4>
+                <p><strong>Préstamo:</strong> {{ book_lending.loan_date|date:"d/m/Y H:i" }}</p>
+                {% if book_lending.return_date %}
+                    <p><strong>Devolución:</strong> {{ book_lending.return_date|date:"d/m/Y H:i" }}</p>
+                {% else %}
+                    <p><strong>Estado:</strong> <span class="text-warning">Pendiente</span></p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="summary-icon">📊</div>
+            <div class="summary-content">
+                <h4>Estado</h4>
+                {% if book_lending.return_date %}
+                    <p><strong>✅ Devuelto</strong></p>
+                    <p>Duración: {{ book_lending.return_date|timesince:book_lending.loan_date }}</p>
+                {% else %}
+                    <p><strong>📤 Activo</strong></p>
+                    <p>Tiempo: {{ book_lending.loan_date|timesince }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Información sobre campos editables -->
+<div class="content-container animate-fade-in-up">
+    <h3>💡 Campos Editables</h3>
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-icon">📚</div>
+            <div class="info-content">
+                <h4>Cambiar Libro</h4>
+                <p>Puedes cambiar el libro del préstamo si es necesario. Solo aparecerán libros disponibles.</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">👤</div>
+            <div class="info-content">
+                <h4>Cambiar Usuario</h4>
+                <p>Modifica el usuario asignado al préstamo si hubo un error o cambio.</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📅</div>
+            <div class="info-content">
+                <h4>Fecha de Préstamo</h4>
+                <p>Ajusta la fecha y hora del préstamo si es necesario para mantener registros precisos.</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📥</div>
+            <div class="info-content">
+                <h4>Fecha de Devolución</h4>
+                <p>Establece o modifica la fecha de devolución. Deja vacío si el libro no ha sido devuelto.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markAsReturned() {
+    if (confirm('¿Marcar este préstamo como devuelto ahora?')) {
+        // Establecer la fecha de devolución actual
+        const now = new Date();
+        const returnDateField = document.querySelector('input[name="return_date"]');
+        if (returnDateField) {
+            // Formato: YYYY-MM-DDTHH:MM
+            const formattedDate = now.getFullYear() + '-' + 
+                                String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                                String(now.getDate()).padStart(2, '0') + 'T' + 
+                                String(now.getHours()).padStart(2, '0') + ':' + 
+                                String(now.getMinutes()).padStart(2, '0');
+            returnDateField.value = formattedDate;
+            
+            // Enviar el formulario
+            document.querySelector('form').submit();
+        }
+    }
+}
+</script>
+{% endblock %}

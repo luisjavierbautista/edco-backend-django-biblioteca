@@ -1,0 +1,205 @@
+{% extends "prestamos/base.html" %}
+
+{% block title %}Buscar Préstamos - Biblioteca Virtual{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <h1 class="no-gradient">🔍 Buscar Préstamos</h1>
+    
+    <!-- Formulario de búsqueda -->
+    <div class="search-container animate-fade-in-up">
+        <form method="post" class="search-form">
+            {% csrf_token %}
+            {% if form %}
+                {% for field in form %}
+                    <div class="search-group">
+                        <label for="{{ field.id_for_label }}">
+                            🔍 {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="alert alert-error">
+                                {% for error in field.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="search-group">
+                    <label for="q">🔍 Término de búsqueda</label>
+                    <input type="text" name="q" id="q" class="form-control" placeholder="Ingresa título del libro, usuario, ISBN..." required>
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary btn-search">
+                🔍 Buscar Préstamos
+            </button>
+        </form>
+    </div>
+
+    {% if book_lendings %}
+        <!-- Estadísticas de búsqueda -->
+        <div class="stats-container animate-fade-in-up">
+            <span class="stats-number">{{ book_lendings|length }}</span>
+            <span class="stats-label">Préstamo{{ book_lendings|length|pluralize }} Encontrado{{ book_lendings|length|pluralize }}</span>
+        </div>
+        
+        <!-- Grid de resultados -->
+        <div class="prestamos-list-grid">
+            {% for lending in book_lendings %}
+                <div class="prestamo-list-card animate-fade-in-up">
+                    <a href="{% url 'prestamos:detail_book_lending' lending.id %}" class="prestamo-icon-link">
+                        <div class="prestamo-icon">
+                            📤
+                        </div>
+                    </a>
+                    <div class="prestamo-info">
+                        <div class="prestamo-title">{{ lending.book.title|title }}</div>
+                        <div class="prestamo-user">👤 {{ lending.user.name }}</div>
+                        <div class="prestamo-detail">
+                            📅 Prestado: {{ lending.loan_date|date:"d/m/Y H:i" }}
+                        </div>
+                        {% if lending.return_date %}
+                            <div class="prestamo-detail">
+                                📥 Devuelto: {{ lending.return_date|date:"d/m/Y H:i" }}
+                            </div>
+                            <div class="prestamo-detail">
+                                <span class="badge badge-returned">
+                                    ✅ Devuelto
+                                </span>
+                            </div>
+                        {% else %}
+                            <div class="prestamo-detail">
+                                📥 Devolución: Pendiente
+                            </div>
+                            <div class="prestamo-detail">
+                                <span class="badge badge-active">
+                                    📤 Activo
+                                </span>
+                            </div>
+                        {% endif %}
+                        <div class="prestamo-detail">
+                            📚 Autor: {{ lending.book.author }}
+                        </div>
+                        <div class="prestamo-detail">
+                            🔢 ISBN: {{ lending.book.isbn }}
+                        </div>
+                    </div>
+                    <div class="prestamo-list-actions">
+                        <a href="{% url 'prestamos:detail_book_lending' lending.id %}" class="btn btn-info btn-sm" title="Ver detalles del préstamo">
+                            👁️ Ver Detalles
+                        </a>
+                        <a href="{% url 'prestamos:update_book_lending' lending.id %}" class="btn btn-primary btn-sm" title="Editar préstamo">
+                            ✏️ Editar
+                        </a>
+                        {% if not lending.return_date %}
+                            <button class="btn btn-success btn-sm" title="Marcar como devuelto" onclick="markAsReturned({{ lending.id }})">
+                                📥 Devolver
+                            </button>
+                        {% endif %}
+                        <a href="{% url 'prestamos:delete_book_lending' lending.id %}" class="btn btn-danger btn-sm" title="Eliminar préstamo" onclick="return confirm('¿Estás seguro de que quieres eliminar este préstamo?')">
+                            🗑️ Eliminar
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Acciones después de búsqueda -->
+        <div class="actions-container mt-5">
+            <div class="primary-actions">
+                <a href="{% url 'prestamos:create_book_lending' %}" class="btn btn-success">
+                    ➕ Nuevo Préstamo
+                </a>
+            </div>
+            <div class="secondary-actions">
+                <a href="{% url 'prestamos:list_book_lendings' %}" class="btn btn-info" title="Ver todos los préstamos">
+                    📋 Ver Todos los Préstamos
+                </a>
+                <button type="button" class="btn btn-secondary" onclick="document.querySelector('input[name=q]').focus()" title="Nueva búsqueda">
+                    🔄 Nueva Búsqueda
+                </button>
+            </div>
+        </div>
+        
+    {% elif request.method == 'POST' %}
+        <!-- Estado cuando no hay resultados -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+            <h3>No se encontraron préstamos</h3>
+            <p class="mb-4">No hay préstamos que coincidan con tu búsqueda. Intenta con otros términos.</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <button type="button" class="btn btn-primary" onclick="document.querySelector('input[name=q]').focus()">
+                        🔍 Buscar Otra Vez
+                    </button>
+                </div>
+                <div class="secondary-actions">
+                    <a href="{% url 'prestamos:list_book_lendings' %}" class="btn btn-info">
+                        📋 Ver Todos los Préstamos
+                    </a>
+                    <a href="{% url 'prestamos:create_book_lending' %}" class="btn btn-success">
+                        ➕ Crear Nuevo Préstamo
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Estado inicial (sin búsqueda) -->
+        <div class="content-container text-center animate-fade-in-up">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📤</div>
+            <h3>Encuentra el préstamo que buscas</h3>
+            <p class="mb-4">Utiliza el formulario de arriba para buscar préstamos por título del libro, nombre del usuario o ISBN.</p>
+            <div class="actions-container">
+                <div class="primary-actions">
+                    <a href="{% url 'prestamos:list_book_lendings' %}" class="btn btn-info">
+                        📋 Ver Todos los Préstamos
+                    </a>
+                </div>
+                <div class="secondary-actions">
+                    <a href="{% url 'prestamos:create_book_lending' %}" class="btn btn-success">
+                        ➕ Crear Nuevo Préstamo
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Filtros avanzados (expandible) -->
+<div class="content-container animate-fade-in-up">
+    <h3>🎯 Filtros de Búsqueda</h3>
+    <p>Puedes buscar préstamos utilizando diferentes criterios:</p>
+    <div class="search-filters">
+        <div class="filter-grid">
+            <div class="filter-info">
+                <h4>📚 Por Libro</h4>
+                <p>Título, autor o ISBN del libro prestado</p>
+            </div>
+            <div class="filter-info">
+                <h4>👤 Por Usuario</h4>
+                <p>Nombre o email del usuario que tiene el préstamo</p>
+            </div>
+            <div class="filter-info">
+                <h4>📅 Por Fecha</h4>
+                <p>Fecha de préstamo o devolución (formato: dd/mm/yyyy)</p>
+            </div>
+            <div class="filter-info">
+                <h4>📊 Por Estado</h4>
+                <p>Activo, devuelto, vencido</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markAsReturned(lendingId) {
+    if (confirm('¿Confirmar devolución del libro?')) {
+        // Aquí se podría implementar una llamada AJAX para marcar como devuelto
+        // Por ahora, redirigimos a la página de edición
+        window.location.href = `/prestamos/editar/${lendingId}/`;
+    }
+}
+</script>
+{% endblock %}
