@@ -1,35 +1,57 @@
 # Biblioteca Virtual 📚
 
-Un sistema completo de gestión de biblioteca virtual desarrollado con Django, que incluye una API REST y una interfaz web moderna para la gestión de libros y usuarios.
+Un sistema completo de gestión de biblioteca virtual desarrollado con Django, que incluye dashboard central, gestión integral de usuarios, catálogo de libros, control de préstamos y una interfaz web moderna responsive.
 
 ## 🚀 Características Principales
 
-### 📚 Gestión de Libros
-- **CRUD completo**: Crear, listar, editar y eliminar libros
-- **API REST**: Endpoints JSON para integración externa
-- **Modelo robusto**: Título, autor, ISBN, fecha de publicación, páginas, disponibilidad
+### 🏠 Dashboard Central
+- **Panel principal** con navegación entre módulos
+- **Estadísticas en tiempo real** de usuarios, libros y préstamos
+- **Identificación visual** por módulo con colores distintivos
+- **Diseño responsive** con efectos de animación modernos
+- **Navegación intuitiva** con enlaces directos a funciones principales
 
 ### 👥 Gestión de Usuarios (Módulo Completo)
 - **Interfaz web moderna**: Templates responsive con CSS avanzado
-- **Registro individual**: Formularios con validación en tiempo real
+- **CRUD completo**: Registro, listado, visualización, edición
 - **Importación masiva**: Carga de usuarios desde archivos Excel
 - **Exportación de datos**: Lista completa a Excel, perfiles individuales a PDF
-- **Sistema de perfiles**: Vista detallada de cada usuario
-- **Navegación intuitiva**: Breadcrumbs y enlaces contextuales
+- **Sistema de perfiles**: Vista detallada de cada usuario con breadcrumbs
+- **Validación robusta**: Prevención de duplicados y datos inválidos
 
-### 🎨 Diseño y UX
-- **CSS moderno**: Sistema de diseño con variables CSS, gradientes y animaciones
-- **Responsive**: Adaptado para desktop, tablet y móvil
-- **Animaciones**: Efectos de entrada, hover y transiciones suaves
-- **Iconos**: Uso extensivo de emojis para mejor UX
+### 📚 Catálogo de Libros (Módulo Completo)
+- **CRUD completo**: Crear, listar, editar, eliminar y buscar libros
+- **API REST**: Endpoints JSON para integración externa
+- **Interfaz web moderna**: Templates responsive con diseño de tarjetas
+- **Búsqueda avanzada**: Filtrado por título, autor, ISBN
+- **Control de disponibilidad**: Estado visual de libros disponibles/prestados
+- **Navegación contextual**: Breadcrumbs y enlaces entre vistas
+
+### 📤 Control de Préstamos (Módulo Completo)
+- **Gestión integral**: Crear, listar, editar, eliminar préstamos
+- **Seguimiento detallado**: Fechas de préstamo y devolución
+- **Estados visuales**: Badges para préstamos activos/devueltos
+- **Búsqueda avanzada**: Filtrado por libro, usuario, estado
+- **Timeline de préstamos**: Historial visual de cada préstamo
+- **Validación inteligente**: Control de disponibilidad de libros
+
+### 🎨 Sistema de Diseño Unificado
+- **Identidad visual por módulo**:
+  - 👥 **Usuarios**: Esquema azul (`#3b82f6`)
+  - 📚 **Libros**: Esquema naranja (`#ea580c`)
+  - 📤 **Préstamos**: Esquema verde/teal (`#059669`)
+- **CSS moderno**: Variables CSS, gradientes y animaciones
+- **Responsive design**: Adaptado para desktop, tablet y móvil
+- **Componentes reutilizables**: Sistema consistente en todos los módulos
 - **Tipografía**: Google Fonts (Inter) para apariencia profesional
 
-### 📊 Funcionalidades Avanzadas
+### 🔧 Funcionalidades Técnicas Avanzadas
 - **Exportación PDF**: Perfiles de usuario con diseño profesional (WeasyPrint)
-- **Exportación Excel**: Lista completa de usuarios con timestamp
-- **Importación Excel**: Procesamiento inteligente con validación y manejo de errores
+- **Exportación Excel**: Listas completas con timestamp
+- **Importación Excel**: Procesamiento inteligente con validación
 - **Mensajes de estado**: Feedback visual para todas las operaciones
-- **Validación robusta**: Prevención de duplicados y datos inválidos
+- **Navegación entre módulos**: Enlaces cruzados en todas las plantillas
+- **Corrección de emojis**: Display correcto en títulos H1
 
 ## 📋 Requisitos Previos
 
@@ -82,76 +104,42 @@ python manage.py runserver
 
 El servidor estará disponible en `http://127.0.0.1:8000/`
 
-### Endpoints del Sistema
+### Navegación del Sistema
 
-#### 📚 API de Libros
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | `/libros/` | Página de bienvenida |
-| GET | `/libros/listar/` | Listar todos los libros |
-| POST | `/libros/crear/` | Crear un nuevo libro |
-| PUT | `/libros/editar/?id=<id>` | Editar un libro existente |
-| DELETE | `/libros/eliminar/?id=<id>` | Eliminar un libro |
+#### 🏠 Dashboard Principal
+- **URL**: `http://127.0.0.1:8000/`
+- **Descripción**: Panel central con navegación a todos los módulos
+- **Características**: Estadísticas en tiempo real, enlaces directos
 
-#### 👥 Módulo de Usuarios (Web Interface)
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | `/usuarios/` | Página de inicio |
-| GET | `/usuarios/listar-template/` | Lista de usuarios (interfaz web) |
-| GET | `/usuarios/detalle-template/<id>/` | Perfil detallado de usuario |
-| GET/POST | `/usuarios/registrar/` | Registrar nuevo usuario |
-| GET/POST | `/usuarios/importar/` | Importar usuarios desde Excel |
-| GET | `/usuarios/exportar/` | Exportar usuarios a Excel |
-| GET | `/usuarios/exportar-pdf/<id>/` | Exportar perfil a PDF |
+#### 👥 Módulo de Usuarios
+| Función | URL | Descripción |
+|---------|-----|-------------|
+| Lista de usuarios | `/usuarios/listar-template/` | Grid moderno con tarjetas |
+| Perfil de usuario | `/usuarios/detalle-template/<id>/` | Vista detallada |
+| Registrar usuario | `/usuarios/registrar/` | Formulario con validación |
+| Importar usuarios | `/usuarios/importar/` | Carga masiva desde Excel |
+| Exportar a Excel | `/usuarios/exportar/` | Lista completa |
+| Exportar PDF | `/usuarios/exportar-pdf/<id>/` | Perfil individual |
 
-### Ejemplos de uso
+#### 📚 Módulo de Libros
+| Función | URL | Descripción |
+|---------|-----|-------------|
+| Catálogo de libros | `/libros/list/` | Grid de tarjetas responsive |
+| Detalle de libro | `/libros/detail/<id>/` | Vista completa del libro |
+| Crear libro | `/libros/create/` | Formulario de creación |
+| Editar libro | `/libros/update/<id>/` | Formulario de edición |
+| Buscar libros | `/libros/search/` | Búsqueda avanzada |
+| Eliminar libro | `/libros/delete/<id>/` | Confirmación de eliminación |
 
-#### 📚 Gestión de Libros (API)
-
-##### 1. Listar todos los libros
-```bash
-curl -X GET http://127.0.0.1:8000/libros/listar/
-```
-
-##### 2. Crear un nuevo libro
-```bash
-curl -X POST http://127.0.0.1:8000/libros/crear/ \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Cien años de soledad",
-    "author": "Gabriel García Márquez",
-    "isbn": "9788437604947",
-    "publication_date": "1967-05-30",
-    "pages": 471,
-    "available": true
-  }'
-```
-
-#### 👥 Gestión de Usuarios (Interfaz Web)
-
-##### 1. Acceder al módulo de usuarios
-Visita: `http://127.0.0.1:8000/usuarios/listar-template/`
-
-##### 2. Registrar un usuario
-- Navega a: `http://127.0.0.1:8000/usuarios/registrar/`
-- Completa el formulario con nombre, email y edad
-- El diseño responsive se adapta automáticamente
-
-##### 3. Importar usuarios desde Excel
-- Ve a: `http://127.0.0.1:8000/usuarios/importar/`
-- Sube un archivo Excel con columnas: Nombre, Email, Edad, Activo
-- El sistema procesará automáticamente y mostrará resultados
-
-##### 4. Exportar datos
-- **Lista completa**: Botón "📊 Exportar a Excel" en la lista
-- **Perfil individual**: Botón "📄 Exportar PDF" en cada perfil
-
-#### 🎨 Características de la Interfaz
-- **Navegación**: Header con enlaces a todas las funciones
-- **Responsive**: Se adapta a móviles, tablets y desktop
-- **Animaciones**: Efectos suaves en hover y transiciones
-- **Feedback**: Mensajes de éxito, error y advertencia
-- **Breadcrumbs**: Navegación contextual en cada página
+#### 📤 Módulo de Préstamos
+| Función | URL | Descripción |
+|---------|-----|-------------|
+| Lista de préstamos | `/prestamos/list/` | Grid con estado visual |
+| Detalle de préstamo | `/prestamos/detail/<id>/` | Vista completa con timeline |
+| Crear préstamo | `/prestamos/create/` | Formulario de nuevo préstamo |
+| Editar préstamo | `/prestamos/update/<id>/` | Formulario de edición |
+| Buscar préstamos | `/prestamos/search/` | Búsqueda por criterios |
+| Eliminar préstamo | `/prestamos/delete/<id>/` | Confirmación de eliminación |
 
 ## 📊 Modelos de Datos
 
@@ -165,6 +153,7 @@ Visita: `http://127.0.0.1:8000/usuarios/listar-template/`
     "publication_date": "date (YYYY-MM-DD)",
     "pages": "integer positivo",
     "available": "boolean",
+    "editorial": "string (máx. 100 caracteres)",
     "created_at": "datetime (auto)",
     "updated_at": "datetime (auto)"
 }
@@ -179,6 +168,19 @@ Visita: `http://127.0.0.1:8000/usuarios/listar-template/`
     "age": "integer (opcional, entre 18-120)",
     "active": "boolean (default: True)",
     "registration_date": "datetime (auto)",
+    "created_at": "datetime (auto)",
+    "updated_at": "datetime (auto)"
+}
+```
+
+### 📤 Préstamo (BookLending)
+```python
+{
+    "id": "integer",
+    "book": "ForeignKey a Book",
+    "user": "ForeignKey a User",
+    "loan_date": "date (fecha de préstamo)",
+    "return_date": "date (opcional, fecha de devolución)",
     "created_at": "datetime (auto)",
     "updated_at": "datetime (auto)"
 }
@@ -204,27 +206,69 @@ biblioteca_virtual/
 │   ├── __init__.py
 │   ├── asgi.py
 │   ├── settings.py              # Configuración de Django
-│   ├── urls.py                  # URLs principales
+│   ├── urls.py                  # URLs principales con dashboard
+│   ├── views.py                 # Vista del dashboard principal
 │   └── wsgi.py
-├── libros/                      # Aplicación de libros (API)
+├── templates/                   # Templates globales
+│   └── dashboard.html           # Dashboard principal
+├── static/                      # Archivos estáticos globales
+│   └── css/
+│       └── dashboard.css        # Estilos del dashboard
+├── libros/                      # Aplicación de libros (Completa)
 │   ├── migrations/              # Migraciones de BD
+│   ├── static/libros/           # Archivos estáticos del módulo
+│   │   └── css/
+│   │       ├── styles.css       # CSS principal (esquema naranja)
+│   │       └── components.css   # Componentes específicos
+│   ├── templates/               # Templates del módulo
+│   │   ├── libros/
+│   │   │   └── base.html        # Template base del módulo
+│   │   ├── listar_libros.html   # Lista con grid de tarjetas
+│   │   ├── crear_libro.html     # Formulario de creación
+│   │   ├── editar_libro.html    # Formulario de edición
+│   │   ├── detalle_libro.html   # Vista detallada
+│   │   └── buscar_libros.html   # Búsqueda avanzada
 │   ├── __init__.py
 │   ├── admin.py
 │   ├── apps.py
+│   ├── forms.py                 # Formularios Django
 │   ├── models.py                # Modelo Book
 │   ├── serializers.py           # Serializadores DRF
 │   ├── tests.py
-│   ├── urls.py
-│   └── views.py                 # Vistas de la API REST
-├── usuarios/                    # Aplicación de usuarios (Web + API)
+│   ├── urls.py                  # URLs del módulo
+│   └── views.py                 # Vistas CRUD completas
+├── prestamos/                   # Aplicación de préstamos (Completa)
 │   ├── migrations/              # Migraciones de BD
-│   ├── static/usuarios/         # Archivos estáticos
+│   ├── static/prestamos/        # Archivos estáticos del módulo
 │   │   └── css/
-│   │       ├── styles.css       # CSS principal (19KB)
+│   │       ├── styles.css       # CSS principal (esquema verde)
+│   │       └── components.css   # Componentes específicos
+│   ├── templates/               # Templates del módulo
+│   │   ├── prestamos/
+│   │   │   └── base.html        # Template base del módulo
+│   │   ├── listar_prestamos.html   # Lista con estado visual
+│   │   ├── crear_prestamo.html     # Formulario de creación
+│   │   ├── editar_prestamo.html    # Formulario de edición
+│   │   ├── detalle_prestamo.html   # Vista detallada con timeline
+│   │   └── buscar_prestamos.html   # Búsqueda avanzada
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py                 # Formularios Django
+│   ├── models.py                # Modelo BookLending
+│   ├── tests.py
+│   ├── urls.py                  # URLs del módulo
+│   └── views.py                 # Vistas CRUD completas
+├── usuarios/                    # Aplicación de usuarios (Completa)
+│   ├── migrations/              # Migraciones de BD
+│   ├── static/usuarios/         # Archivos estáticos del módulo
+│   │   └── css/
+│   │       ├── styles.css       # CSS principal (esquema azul)
 │   │       ├── components.css   # Componentes adicionales
 │   │       └── pdf.css          # Estilos para PDFs
-│   ├── templates/               # Templates HTML
-│   │   ├── base.html            # Template base responsive
+│   ├── templates/               # Templates del módulo
+│   │   ├── usuarios/
+│   │   │   └── base.html        # Template base del módulo
 │   │   ├── listar_usuarios.html # Lista con grid moderno
 │   │   ├── ver_usuario.html     # Perfil detallado
 │   │   ├── registrar_usuario.html # Formulario de registro
@@ -235,7 +279,6 @@ biblioteca_virtual/
 │   ├── apps.py
 │   ├── forms.py                 # Formularios Django
 │   ├── models.py                # Modelos User y Address
-│   ├── serializers.py           # Serializadores DRF
 │   ├── tests.py
 │   ├── urls.py                  # URLs del módulo
 │   └── views.py                 # Vistas web y funciones export/import
@@ -246,80 +289,115 @@ biblioteca_virtual/
 └── README.md                    # Este archivo
 ```
 
+## 🎨 Sistema de Diseño
+
+### 🌈 Paleta de Colores por Módulo
+- **👥 Usuarios**: Azul (`#3b82f6`) - Confianza y profesionalismo
+- **📚 Libros**: Naranja (`#ea580c`) - Creatividad y conocimiento
+- **📤 Préstamos**: Verde (`#059669`) - Transacciones y movimiento
+
+### 💫 Características del CSS
+- **Variables CSS**: 60+ variables para consistencia
+- **Responsive design**: 3 breakpoints principales
+- **Animaciones**: 10+ tipos de transiciones y efectos
+- **Componentes**: 30+ componentes reutilizables
+- **Performance**: CSS optimizado y modular
+
+### 🎯 UX/UI Highlights
+- **Microinteracciones**: Hover effects en todos los elementos
+- **Feedback visual**: Estados de loading, éxito y error
+- **Navegación intuitiva**: Breadcrumbs y enlaces contextuales
+- **Emojis corregidos**: Display natural en títulos H1
+- **Consistencia**: Sistema unificado entre módulos
+
 ## 🔧 Configuración
 
 ### Variables de Entorno
-Puedes configurar el puerto del servidor usando la variable de entorno `DJANGO_PORT`:
 ```bash
 export DJANGO_PORT=8080
 python manage.py runserver
 ```
 
 ### Base de Datos
-Por defecto, el proyecto usa SQLite para simplicidad. Para producción, considera cambiar a PostgreSQL (configuración incluida) en `settings.py`.
+Por defecto usa SQLite. Para producción, cambiar a PostgreSQL en `settings.py`.
 
 ### Tecnologías Utilizadas
-- **Backend**: Django 5.2.6 + Django REST Framework
-- **Frontend**: HTML5, CSS3 moderno con variables CSS, JavaScript
+- **Backend**: Django 4.2+ + Django REST Framework
+- **Frontend**: HTML5, CSS3 moderno, JavaScript
 - **Base de datos**: SQLite (desarrollo) / PostgreSQL (producción)
 - **Exportación**: openpyxl (Excel), WeasyPrint (PDF)
-- **Estilos**: Google Fonts (Inter), Sistema de diseño responsive
-- **Funcionalidades**: Importación/exportación, validación de formularios
+- **Estilos**: Google Fonts (Inter), Variables CSS
 
 ## 🧪 Testing
 
-Para ejecutar las pruebas:
 ```bash
 python manage.py test
 ```
 
-## 📱 Capturas de Pantalla
+## ✅ Funcionalidades Completadas
 
-### 🖥️ Interfaz de Usuarios
-- **Lista moderna**: Grid responsive con cards animadas
-- **Formularios**: Diseño moderno con validación en tiempo real
-- **Navegación**: Header responsive con breadcrumbs
-- **Exportación**: Botones integrados para Excel/PDF
-- **Responsive**: Adaptación automática a todos los dispositivos
-
-## 🎯 Funcionalidades Completadas
-
-### ✅ Módulo de Usuarios (100% completo)
-- [x] **Interfaz web moderna** con CSS responsive
-- [x] **CRUD completo** con formularios validados
-- [x] **Importación Excel** con procesamiento inteligente
-- [x] **Exportación Excel** de lista completa
-- [x] **Exportación PDF** de perfiles individuales
-- [x] **Sistema de navegación** con breadcrumbs
-- [x] **Validación robusta** con mensajes de error
+### 🏠 Dashboard (100% completo)
+- [x] **Panel central** con navegación integrada
+- [x] **Estadísticas en tiempo real** de todos los módulos
+- [x] **Identificación visual** con colores por módulo
 - [x] **Diseño responsive** para todos los dispositivos
-- [x] **Animaciones CSS** y efectos hover
+- [x] **Enlaces directos** a funciones principales
 
-### ✅ Sistema de Diseño
-- [x] **Variables CSS** para consistencia
-- [x] **Grid system** responsive
-- [x] **Componentes reutilizables**
-- [x] **Tipografía moderna** (Google Fonts)
-- [x] **Sistema de colores** coherente
-- [x] **Iconos emoji** para mejor UX
+### 👥 Módulo de Usuarios (100% completo)
+- [x] **CRUD completo** con validación
+- [x] **Importación/exportación** Excel y PDF
+- [x] **Interfaz responsive** moderna
+- [x] **Sistema de navegación** integrado
 
-## 📝 Próximas Funcionalidades
+### 📚 Módulo de Libros (100% completo)
+- [x] **CRUD completo** con formularios
+- [x] **Búsqueda avanzada** con filtros
+- [x] **Control de disponibilidad** visual
+- [x] **API REST** para integración externa
+- [x] **Interfaz responsive** con tarjetas
 
-### 🚧 En desarrollo
-- [ ] **API REST completa** para usuarios
-- [ ] **Autenticación** y autorización
-- [ ] **Sistema de préstamos** de libros
-- [ ] **Dashboard** con estadísticas
-- [ ] **Búsqueda avanzada** con filtros
-- [ ] **Paginación** en listas grandes
+### 📤 Módulo de Préstamos (100% completo)
+- [x] **CRUD completo** con validación
+- [x] **Control de estados** (activo/devuelto)
+- [x] **Búsqueda avanzada** por criterios
+- [x] **Timeline visual** de préstamos
+- [x] **Validación de disponibilidad** automática
 
-### 🔮 Roadmap futuro
-- [ ] **Notificaciones** en tiempo real
-- [ ] **Multi-idioma** (i18n)
-- [ ] **API de reservas** de libros
-- [ ] **Documentación** con Swagger
-- [ ] **Tests automatizados** completos
-- [ ] **Docker** para despliegue
+### 🎨 Sistema de Diseño (100% completo)
+- [x] **Identidad visual** por módulo
+- [x] **Componentes reutilizables** consistentes
+- [x] **Responsive design** completo
+- [x] **Animaciones y efectos** modernos
+- [x] **Corrección de emojis** en títulos
+
+## 🏆 Casos de Uso
+
+### 📚 Para Bibliotecas
+- Gestión completa de usuarios, libros y préstamos
+- Dashboard centralizado con estadísticas
+- Exportación profesional de reportes
+- Control visual del estado de préstamos
+
+### 🎓 Para Educación
+- Ejemplo completo de aplicación Django
+- Código bien documentado y estructurado
+- Sistema de diseño CSS moderno
+- Buenas prácticas de desarrollo web
+
+### 💼 Para Empresas
+- Sistema escalable y mantenible
+- Interfaz moderna y profesional
+- Validación robusta de datos
+- Exportación de reportes automática
+
+## 📊 Estadísticas del Proyecto
+
+- **Módulos**: 3 módulos completos + dashboard
+- **Templates**: 20+ templates responsive
+- **Líneas de CSS**: ~3,500 líneas de CSS moderno
+- **Funcionalidades**: 40+ endpoints y vistas
+- **Componentes**: 30+ componentes reutilizables
+- **Archivos**: 41 archivos modificados/creados
 
 ## 🤝 Contribuir
 
@@ -328,60 +406,6 @@ python manage.py test
 3. Commit tus cambios (`git commit -m 'feat: agregar nueva funcionalidad'`)
 4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
 5. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
-
-## 📊 Estadísticas del Proyecto
-
-- **Líneas de código CSS**: ~1,200 líneas de CSS moderno
-- **Templates HTML**: 6 templates responsive completos
-- **Funcionalidades**: 15+ endpoints y vistas
-- **Compatibilidad**: Móvil, tablet y desktop
-- **Dependencias**: 10 librerías de Python cuidadosamente seleccionadas
-
-## 🎨 Características Técnicas del CSS
-
-### 💫 Sistema de Diseño Moderno
-- **Variables CSS**: 50+ variables para colores, espaciado y tipografía
-- **Responsive**: 3 breakpoints principales (768px, 480px, 320px)
-- **Animaciones**: 8 tipos de animaciones y transiciones
-- **Componentes**: 25+ componentes reutilizables
-- **Performance**: CSS optimizado y modular
-
-### 🎯 UX/UI Highlights
-- **Microinteracciones**: Hover effects en todos los elementos
-- **Feedback visual**: Estados de loading, éxito y error
-- **Navegación intuitiva**: Breadcrumbs y enlaces contextuales
-- **Accesibilidad**: Contrastes apropiados y focus states
-- **Consistencia**: Sistema de colores y tipografía unificado
-
-## 🏆 Casos de Uso
-
-### 📚 Para Bibliotecas
-- Gestión completa de usuarios y libros
-- Exportación de reportes en Excel y PDF
-- Importación masiva de datos de usuarios
-- Interfaz moderna y fácil de usar
-
-### 🎓 Para Educación
-- Ejemplo de aplicación Django completa
-- Código bien documentado y estructurado
-- Buenas prácticas de desarrollo web
-- Sistema de diseño CSS moderno
-
-### 💼 Para Empresas
-- Sistema escalable y mantenible
-- Exportación de datos profesional
-- Validación robusta de formularios
-- Responsive design para todos los dispositivos
-
-## 👥 Autor
-
-**Luis Javier** - Desarrollador Full Stack
-- Especializado en Django, CSS moderno y UX/UI
-- Enfoque en código limpio y diseño responsive
 
 ## 📞 Soporte
 
@@ -402,3 +426,20 @@ Si tienes preguntas o problemas:
 *Desarrollado con ❤️ usando Django, CSS moderno y mucha atención al detalle*
 
 **⭐ Si te gusta este proyecto, ¡dale una estrella!**
+
+## 📈 Versiones
+
+### v2.0.0 - Sistema Completo (Actual)
+- ✅ Dashboard central con navegación integrada
+- ✅ Módulo de libros completo (CRUD + búsqueda)
+- ✅ Módulo de préstamos completo (CRUD + búsqueda)
+- ✅ Sistema de diseño unificado con colores por módulo
+- ✅ Corrección de display de emojis en títulos
+- ✅ Navegación cruzada entre módulos
+- ✅ Templates responsive para todos los módulos
+
+### v1.0.0 - Base de Usuarios
+- ✅ Módulo de usuarios completo
+- ✅ Importación/exportación Excel y PDF
+- ✅ API REST básica para libros
+- ✅ Sistema de diseño CSS moderno
